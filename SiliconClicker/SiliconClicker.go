@@ -1620,7 +1620,7 @@ func DrawPrestigeMenu(screen *ebiten.Image) {
 	op3.Y = 150
 	DrawButton(op3, screen)
 
-	op3.Text = "Upgrades"
+	op3.Text = "Research"
 	op3.Y = 240
 	DrawButton(op3, screen)
 	drawParticles(screen)
