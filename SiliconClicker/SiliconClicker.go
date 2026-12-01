@@ -1537,7 +1537,7 @@ func SimulatePrestigeMenu(g *Game) (err error) {
 		if PrestigeCost < int(Silicon) {
 			ResetMachines(false)
 			Silicon = 0
-			PrestigeCost = int(float32(PrestigeCost+50000000) * 1.5)
+			PrestigeCost = int(float32(PrestigeCost+50000000) * 1.1)
 			PrestigeTokens += boosts.Prestige
 			Particles = append(Particles, Particle{
 				X:       -50,
