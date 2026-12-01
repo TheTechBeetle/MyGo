@@ -40,6 +40,7 @@ type mousetype struct {
 }
 
 type Machine struct {
+	ID    string
 	Name  string
 	Speed float32
 	Image *ebiten.Image
@@ -49,6 +50,7 @@ type Machine struct {
 }
 
 type Upgrade struct {
+	ID      string
 	Name    string
 	Power   float32
 	Image   *ebiten.Image
@@ -76,6 +78,7 @@ type VanType struct {
 }
 
 type Prestige struct {
+	ID          string
 	Brought     bool
 	Cost        int
 	X           float32
@@ -437,6 +440,7 @@ func TestButton(op options) (clicked bool) {
 func ResetMachines(Full bool) {
 	Upgrades = []Upgrade{
 		{
+			"dash",
 			"NPN Cursor",
 			2,
 			loadImage("Assets/Upgrades/Upgrades/Mouse.png"),
@@ -445,6 +449,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"hash",
 			"Glass Matrix",
 			1.5,
 			loadImage("Assets/Upgrades/Upgrades/Slicer.png"),
@@ -453,6 +458,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"mash",
 			"Better Toner",
 			1.5,
 			loadImage("Assets/Upgrades/Upgrades/Printer.png"),
@@ -461,6 +467,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"bash",
 			"Better LEDs",
 			1.5,
 			loadImage("Assets/Upgrades/Upgrades/Exposer.png"),
@@ -469,6 +476,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"gash",
 			"RadioAcid",
 			2,
 			loadImage("Assets/Upgrades/Upgrades/Etcher.png"),
@@ -477,6 +485,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"lash",
 			"New Servos",
 			2,
 			loadImage("Assets/Upgrades/Upgrades/Assembler.png"),
@@ -485,6 +494,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"wash",
 			"Thermo Crystals",
 			2,
 			loadImage("Assets/Upgrades/Upgrades/Wafer.png"),
@@ -493,6 +503,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"zash",
 			"Intagrated Casing",
 			2,
 			loadImage("Assets/Upgrades/Upgrades/ChipLine.png"),
@@ -501,6 +512,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"jash",
 			"Nuclear Forge",
 			2,
 			loadImage("Assets/Upgrades/Upgrades/Foundry.png"),
@@ -509,6 +521,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"kash",
 			"Entanglement",
 			2,
 			loadImage("Assets/Upgrades/Upgrades/Quantum.png"),
@@ -517,6 +530,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"pash",
 			"Atomic Precision",
 			2,
 			loadImage("Assets/Upgrades/Upgrades/NanoFab.png"),
@@ -525,6 +539,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"fash",
 			"Neural Optimization",
 			2.5,
 			loadImage("Assets/Upgrades/Upgrades/AI.png"),
@@ -533,6 +548,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"tash",
 			"Orbital Logistics",
 			2.5,
 			loadImage("Assets/Upgrades/Upgrades/Orbital.png"),
@@ -541,6 +557,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"nash",
 			"Matter Reclamation",
 			2.5,
 			loadImage("Assets/Upgrades/Upgrades/Molecular.png"),
@@ -549,6 +566,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"rash",
 			"Sturdy Circuits",
 			3,
 			loadImage("Assets/Upgrades/Upgrades/Plasma.png"),
@@ -557,6 +575,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"xash",
 			"Shift Cooling",
 			3,
 			loadImage("Assets/Upgrades/Upgrades/Dark.png"),
@@ -565,6 +584,7 @@ func ResetMachines(Full bool) {
 			0,
 		},
 		{
+			"sash",
 			"Spacetime Routing",
 			3,
 			loadImage("Assets/Upgrades/Upgrades/Void.png"),
@@ -576,6 +596,7 @@ func ResetMachines(Full bool) {
 
 	Machines = []Machine{
 		{
+			"ting",
 			"Slicer",
 			1,
 			loadImage("Assets/Machines/Slicer.png"),
@@ -584,6 +605,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"tong",
 			"Printer",
 			5,
 			loadImage("Assets/Machines/Printer.png"),
@@ -592,6 +614,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"bing",
 			"Exposer",
 			20,
 			loadImage("Assets/Machines/Exposer.png"),
@@ -600,6 +623,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"bong",
 			"Etcher",
 			60,
 			loadImage("Assets/Machines/Etcher.png"),
@@ -608,6 +632,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"ring",
 			"Assembler",
 			120,
 			loadImage("Assets/Machines/Assembler.png"),
@@ -616,6 +641,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"rong",
 			"Wafer Fab",
 			250,
 			loadImage("Assets/Machines/Wafer.png"),
@@ -624,6 +650,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"ching",
 			"Chip Packing",
 			750,
 			loadImage("Assets/Machines/ChipLine.png"),
@@ -632,6 +659,7 @@ func ResetMachines(Full bool) {
 			"Line",
 		},
 		{
+			"chong",
 			"Automated",
 			2250,
 			loadImage("Assets/Machines/Foundry.png"),
@@ -640,6 +668,7 @@ func ResetMachines(Full bool) {
 			"Foundry",
 		},
 		{
+			"ling",
 			"Quantum",
 			6750,
 			loadImage("Assets/Machines/Quantum.png"),
@@ -648,6 +677,7 @@ func ResetMachines(Full bool) {
 			"Fabricator",
 		},
 		{
+			"long",
 			"NanoFab",
 			30000,
 			loadImage("Assets/Machines/NanoFab.png"),
@@ -656,6 +686,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"quing",
 			"AI Compiler",
 			100000,
 			loadImage("Assets/Machines/AI.png"),
@@ -664,6 +695,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"quong",
 			"Orbital",
 			3500000,
 			loadImage("Assets/Machines/Orbital.png"),
@@ -672,6 +704,7 @@ func ResetMachines(Full bool) {
 			"Foundry",
 		},
 		{
+			"zing",
 			"Molecular",
 			80000000,
 			loadImage("Assets/Machines/Molecular.png"),
@@ -680,6 +713,7 @@ func ResetMachines(Full bool) {
 			"Assembler",
 		},
 		{
+			"zong",
 			"Plasma Etcher",
 			500000000,
 			loadImage("Assets/Machines/Plasma.png"),
@@ -688,6 +722,7 @@ func ResetMachines(Full bool) {
 			"",
 		},
 		{
+			"ping",
 			"Dark Silicon",
 			6000000000,
 			loadImage("Assets/Machines/Dark.png"),
@@ -696,6 +731,7 @@ func ResetMachines(Full bool) {
 			"Reactor",
 		},
 		{
+			"pong",
 			"Void Core",
 			40000000000,
 			loadImage("Assets/Machines/Void.png"),
@@ -707,6 +743,7 @@ func ResetMachines(Full bool) {
 	if Full {
 		Prestiges = []Prestige{
 			{
+				"aye",
 				false,
 				15,
 				420,
@@ -718,6 +755,7 @@ func ResetMachines(Full bool) {
 				3,
 			},
 			{
+				"bee",
 				false,
 				6,
 				420,
@@ -729,6 +767,7 @@ func ResetMachines(Full bool) {
 				2,
 			},
 			{
+				"see",
 				false,
 				10,
 				340,
@@ -740,6 +779,7 @@ func ResetMachines(Full bool) {
 				3,
 			},
 			{
+				"dee",
 				false,
 				5,
 				340,
@@ -751,6 +791,7 @@ func ResetMachines(Full bool) {
 				2,
 			},
 			{
+				"eye",
 				false,
 				2,
 				340,
@@ -762,6 +803,7 @@ func ResetMachines(Full bool) {
 				1,
 			},
 			{
+				"eff",
 				false,
 				10,
 				200,
@@ -773,6 +815,7 @@ func ResetMachines(Full bool) {
 				3,
 			},
 			{
+				"gee",
 				false,
 				5,
 				200,
@@ -784,6 +827,7 @@ func ResetMachines(Full bool) {
 				2,
 			},
 			{
+				"ach",
 				false,
 				2,
 				200,
@@ -795,6 +839,7 @@ func ResetMachines(Full bool) {
 				1,
 			},
 			{
+				"iy",
 				false,
 				8,
 				270,
@@ -806,6 +851,7 @@ func ResetMachines(Full bool) {
 				3,
 			},
 			{
+				"jay",
 				false,
 				3,
 				270,
@@ -817,6 +863,7 @@ func ResetMachines(Full bool) {
 				2,
 			},
 			{
+				"kay",
 				false,
 				1,
 				270,
@@ -828,6 +875,7 @@ func ResetMachines(Full bool) {
 				1,
 			},
 			{
+				"ell",
 				true,
 				1,
 				270,
@@ -874,22 +922,28 @@ func main() {
 		PrestigeCost = Save.PrestigeCost
 		PrestigeTokens = Save.PrestigeTokens
 		AFKswitch = Save.AFK
-		if len(Machines) == len(Save.Machines) {
-			for i := range Machines {
-				Machines[i].Count = Save.Machines[i].Count
-				Machines[i].Speed = Save.Machines[i].Speed
-				Machines[i].Cost = Save.Machines[i].Cost
+		for i := range Save.Machines {
+			for i2 := 0; i2 < len(Machines); i2++ {
+				if Save.Machines[i].ID == Machines[i2].ID {
+					Machines[i2].Count = Save.Machines[i].Count
+					Machines[i2].Speed = Save.Machines[i].Speed
+					Machines[i2].Cost = Save.Machines[i].Cost
+				}
 			}
 		}
-		if len(Upgrades) == len(Save.Upgrades) {
-			for i := range Upgrades {
-				Upgrades[i].Tier = Save.Upgrades[i].Tier
-				Upgrades[i].Cost = Save.Upgrades[i].Cost
+		for i := range Save.Upgrades {
+			for i2 := 0; i2 < len(Upgrades); i2++ {
+				if Save.Upgrades[i2].ID == Upgrades[i].ID {
+					Upgrades[i2].Tier = Save.Upgrades[i].Tier
+					Upgrades[i2].Cost = Save.Upgrades[i].Cost
+				}
 			}
 		}
-		if len(Upgrades) == len(Save.Upgrades) {
-			for i := range Prestiges {
-				Prestiges[i].Brought = Save.Prestige[i].Brought
+		for i := range Save.Prestige {
+			for i2 := 0; i2 < len(Prestiges); i2++ {
+				if Save.Prestige[i2].ID == Prestiges[i].ID {
+					Prestiges[i2].Brought = Save.Prestige[i].Brought
+				}
 			}
 		}
 		if AFKswitch {
