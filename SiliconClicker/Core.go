@@ -3,9 +3,10 @@
 package main
 
 import (
+	"bytes"
+	"embed"
 	"fmt"
 	"image/png"
-	"os"
 	"time"
 
 	"github.com/hajimehoshi/ebiten/v2"
@@ -16,6 +17,11 @@ import (
 
 // </core>
 // <core>
+//
+
+//go:embed Assets/*
+var assets embed.FS
+
 type mousetype struct {
 	X     int
 	Y     int
@@ -142,11 +148,11 @@ type Game struct {
 // </core>
 // <Core>
 func loadWav(path string) (*audio.Player, error) {
-	f, err := os.Open(path)
+	data, err := assets.ReadFile(path)
 	if err != nil {
 		return nil, err
 	}
-	d, err := wav.Decode(audioContext, f)
+	d, err := wav.Decode(audioContext, bytes.NewReader(data))
 	if err != nil {
 		return nil, err
 	}
@@ -154,17 +160,14 @@ func loadWav(path string) (*audio.Player, error) {
 }
 
 func loadImage(path string) *ebiten.Image {
-	f, err := os.Open(path)
+	data, err := assets.ReadFile(path)
 	if err != nil {
 		return nil
 	}
-	defer f.Close()
-
-	img, err := png.Decode(f)
+	img, err := png.Decode(bytes.NewReader(data))
 	if err != nil {
 		return nil
 	}
-
 	return ebiten.NewImageFromImage(img)
 }
 

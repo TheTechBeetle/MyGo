@@ -14,6 +14,7 @@ func DrawMain(screen *ebiten.Image) {
 	Line(120, 480, 120, 405, color.RGBA{30, 30, 20, 1}, screen, 10)
 	Line(295, 480, 295, 405, color.RGBA{30, 30, 20, 1}, screen, 10)
 	Line(460, 0, 460, 480, color.RGBA{30, 30, 20, 1}, screen, 10)
+	Line(455, 400, 0, 400, color.RGBA{30, 30, 20, 1}, screen, 10)
 
 	// Silicon
 	op3 := ButtonOptions()
@@ -94,10 +95,13 @@ func DrawMain(screen *ebiten.Image) {
 
 		if TestButton(op3) {
 			op3 = ButtonOptions()
-			op3.X = 296
+			op3.X = 291
 			op3.Y = 80
 			op3.Xsize = 200
 			op3.Ysize = 200
+			op3.TextSize = 0.8
+			op3.LeftMargin = 20
+			op3.TopMargin = 20
 			op3.Text = Machines[i].Name
 			op3.Image = StatBoxImg
 			DrawButton(op3, screen)
@@ -153,8 +157,8 @@ func DrawUpgrade(screen *ebiten.Image) {
 
 	// Silicon readouts
 	op3 = ButtonOptions()
-	op3.X = 20
-	op3.Y = 60
+	op3.X = 130
+	op3.Y = 30
 	op3.Text = fmt.Sprintf("%s %s", "Silicon: ", large(Silicon))
 	DrawButton(op3, screen)
 
@@ -280,10 +284,10 @@ func DrawPrestigeMenu(screen *ebiten.Image) {
 func DrawPrestigeTree(screen *ebiten.Image) {
 	screen.Fill(color.RGBA{50, 40, 30, 1})
 
-	// Silicon readouts
+	// Token readouts
 	op3 := ButtonOptions()
-	op3.X = 20
-	op3.Y = 60
+	op3.X = 160
+	op3.Y = 40
 	op3.Text = fmt.Sprintf("%s %s", "Tokens: ", large(float32(PrestigeTokens)))
 	DrawButton(op3, screen)
 

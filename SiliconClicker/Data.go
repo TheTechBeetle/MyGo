@@ -2,14 +2,13 @@ package main
 
 import (
 	"bytes"
-	"os"
 
 	"github.com/hajimehoshi/ebiten/v2/audio"
 	"github.com/hajimehoshi/ebiten/v2/text/v2"
 )
 
 // <Data>
-var data, _ = os.ReadFile("Assets/Font.ttf")
+var data, _ = assets.ReadFile("Assets/Font.ttf")
 var r = bytes.NewReader(data)
 var src, _ = text.NewGoTextFaceSource(r)
 
