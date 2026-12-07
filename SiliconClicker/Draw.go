@@ -5,34 +5,15 @@ import (
 	"image/color"
 
 	"github.com/hajimehoshi/ebiten/v2"
-	"github.com/hajimehoshi/ebiten/v2/text/v2"
-	"github.com/hajimehoshi/ebiten/v2/vector"
 )
 
 // <Draw>
-func drawParticles(screen *ebiten.Image) {
-	for i := 0; i < len(Particles); i++ {
-		p := Particles[i]
-		if p.Text != "" {
-			textOp := &text.DrawOptions{}
-			textOp.GeoM.Scale(float64(p.Scale), float64(p.Scale))
-			textOp.GeoM.Translate(float64(p.X), float64(p.Y))
-			text.Draw(screen, p.Text, face, textOp)
-		} else if p.Image != nil {
-			op := &ebiten.DrawImageOptions{}
-			op.GeoM.Scale(float64(p.Scale), float64(p.Scale))
-			op.GeoM.Translate(float64(p.X), float64(p.Y))
-			screen.DrawImage(p.Image, op)
-		}
-	}
-}
 
 func DrawMain(screen *ebiten.Image) {
 	screen.Fill(color.RGBA{97, 87, 160, 1})
-	vector.StrokeLine(screen, 120, 480, 120, 405, 10, color.RGBA{30, 30, 20, 1}, false)
-	vector.StrokeLine(screen, 295, 480, 295, 405, 10, color.RGBA{30, 30, 20, 1}, false)
-	vector.StrokeLine(screen, 0, 400, 455, 400, 10, color.RGBA{30, 30, 20, 1}, false)
-	vector.StrokeLine(screen, 460, 0, 460, 480, 10, color.RGBA{30, 30, 20, 1}, false)
+	Line(120, 480, 120, 405, color.RGBA{30, 30, 20, 1}, screen, 10)
+	Line(295, 480, 295, 405, color.RGBA{30, 30, 20, 1}, screen, 10)
+	Line(460, 0, 460, 480, color.RGBA{30, 30, 20, 1}, screen, 10)
 
 	// Silicon
 	op3 := ButtonOptions()
@@ -52,12 +33,13 @@ func DrawMain(screen *ebiten.Image) {
 	drawParticles(screen)
 
 	// Silicon Stats
-	op2 := &text.DrawOptions{}
-	op2.GeoM.Translate(20, 60)
-	op2.GeoM.Scale(1, 1)
-	text.Draw(screen, (fmt.Sprintf("%s %s", "Silicon: ", large(Silicon))), face, op2)
-	op2.GeoM.Translate(0, 60)
-	text.Draw(screen, (fmt.Sprintf("%s %s", "Silicon/Sec: ", large(SiliconRate))), face, op2)
+	op3 = ButtonOptions()
+	op3.X = 20
+	op3.Y = 60
+	op3.Text = fmt.Sprintf("%s %s", "Silicon: ", large(Silicon))
+	DrawButton(op3, screen)
+	op3.Y = 120
+	op3.Text = fmt.Sprintf("%s %s", "Silicon/Sec: ", large(SiliconRate))
 
 	// Quit
 	op3 = ButtonOptions()
@@ -111,28 +93,33 @@ func DrawMain(screen *ebiten.Image) {
 		DrawButton(op3, screen)
 
 		if TestButton(op3) {
-			op := &ebiten.DrawImageOptions{}
-			op.GeoM.Scale(3.5, 4)
-			op.GeoM.Translate(296, 80)
-			screen.DrawImage(StatBoxImg, op)
+			op3 = ButtonOptions()
+			op3.X = 296
+			op3.Y = 80
+			op3.Xsize = 200
+			op3.Ysize = 200
+			op3.Text = Machines[i].Name
+			op3.Image = StatBoxImg
+			DrawButton(op3, screen)
 
-			op2 := &text.DrawOptions{}
-			op2.GeoM.Scale(0.6, 0.6)
-			op2.GeoM.Translate(316, 100)
+			op3.Text = Machines[i].name2
+			op3.Image = nil
 
 			if Machines[i].name2 != "" {
-				text.Draw(screen, Machines[i].Name, face, op2)
-				op2.GeoM.Translate(0, 30)
-				text.Draw(screen, Machines[i].name2, face, op2)
-			} else {
-				text.Draw(screen, Machines[i].Name, face, op2)
+				op3.Y = 110
+				DrawButton(op3, screen)
 			}
-			op2.GeoM.Translate(0, 30)
-			text.Draw(screen, (fmt.Sprintf("%s %s", "Cost: ", large(float32(Machines[i].Cost)))), face, op2)
-			op2.GeoM.Translate(0, 30)
-			text.Draw(screen, (fmt.Sprintf("%s %s", "Speed: ", large(Machines[i].Speed))), face, op2)
-			op2.GeoM.Translate(0, 30)
-			text.Draw(screen, (fmt.Sprintf("%s %d", "Count: ", Machines[i].Count)), face, op2)
+			op3.Y += 30
+			op3.Text = fmt.Sprintf("%s %s", "Cost: ", large(float32(Machines[i].Cost)))
+			DrawButton(op3, screen)
+
+			op3.Y += 30
+			op3.Text = fmt.Sprintf("%s %s", "Speed: ", large(Machines[i].Speed))
+			DrawButton(op3, screen)
+
+			op3.Y += 30
+			op3.Text = fmt.Sprintf("%s %s", "Cost: ", large(float32(Machines[i].Count)))
+			DrawButton(op3, screen)
 		}
 	}
 
@@ -165,10 +152,11 @@ func DrawUpgrade(screen *ebiten.Image) {
 	DrawButton(op3, screen)
 
 	// Silicon readouts
-	op2 := &text.DrawOptions{}
-	op2.GeoM.Translate(150, 20)
-	op2.GeoM.Scale(1, 1)
-	text.Draw(screen, (fmt.Sprintf("%s %s", "Silicon: ", large(Silicon))), face, op2)
+	op3 = ButtonOptions()
+	op3.X = 20
+	op3.Y = 60
+	op3.Text = fmt.Sprintf("%s %s", "Silicon: ", large(Silicon))
+	DrawButton(op3, screen)
 
 	// Exit upgrades
 	op3 = ButtonOptions()
@@ -194,16 +182,16 @@ func DrawUpgrade(screen *ebiten.Image) {
 				op3.Image = Upgrades[i].Image
 				DrawButton(op3, screen)
 			} else {
-				vector.StrokeLine(screen, 150,
+				Line(150,
 					float32((i*60)+ScrollState)+110,
-					480, float32((i*60)+ScrollState)+110,
-					4, color.White, false)
+					480, float32((i*60)+ScrollState)+110, color.White, screen, 4)
 			}
 
-			op2 = &text.DrawOptions{}
-			op2.GeoM.Scale(0.8, 0.8)
-			op2.GeoM.Translate(160, float64((i*60)+ScrollState)+96)
-			text.Draw(screen, fmt.Sprintf("%s %s %d %s %s", Upgrades[i].Name, " ", Upgrades[i].Tier+1, ", Cost: ", large(float32(Upgrades[i].Cost))), face, op2)
+			op3 = ButtonOptions()
+			op3.X = 160
+			op3.Y = float64((i*60)+ScrollState) + 96
+			op3.Text = fmt.Sprintf("%s %s %d %s %s", Upgrades[i].Name, " ", Upgrades[i].Tier+1, ", Cost: ", large(float32(Upgrades[i].Cost)))
+			DrawButton(op3, screen)
 		}
 	}
 }
@@ -292,14 +280,15 @@ func DrawPrestigeMenu(screen *ebiten.Image) {
 func DrawPrestigeTree(screen *ebiten.Image) {
 	screen.Fill(color.RGBA{50, 40, 30, 1})
 
-	// Token readouts
-	op2 := &text.DrawOptions{}
-	op2.GeoM.Translate(150, 20)
-	op2.GeoM.Scale(1, 1)
-	text.Draw(screen, (fmt.Sprintf("%s %s", "Tokens: ", large(float32(PrestigeTokens)))), face, op2)
+	// Silicon readouts
+	op3 := ButtonOptions()
+	op3.X = 20
+	op3.Y = 60
+	op3.Text = fmt.Sprintf("%s %s", "Tokens: ", large(float32(PrestigeTokens)))
+	DrawButton(op3, screen)
 
 	// Exit Button
-	op3 := ButtonOptions()
+	op3 = ButtonOptions()
 	op3.X = 40
 	op3.Y = 30
 	op3.Xsize = 90
@@ -313,7 +302,7 @@ func DrawPrestigeTree(screen *ebiten.Image) {
 		for i2 := 0; i2 < len(Prestiges); i2++ {
 			if (Prestiges[i2].Name == Prestiges[i].Connected && Prestiges[i2].Brought) || Prestiges[i].Connected == "" {
 				if Prestiges[i].Connected != "" {
-					vector.StrokeLine(screen, Prestiges[i].X+25, Prestiges[i].Y+25, Prestiges[i2].X+25, Prestiges[i2].Y+25, 5, color.RGBA{250, 250, 50, 1}, true)
+					Line(Prestiges[i].X+25, Prestiges[i].Y+25, Prestiges[i2].X+25, Prestiges[i2].Y+25, color.RGBA{250, 250, 50, 1}, screen, 5)
 				}
 
 				op3 := ButtonOptions()

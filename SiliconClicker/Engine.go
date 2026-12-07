@@ -2,12 +2,36 @@ package main
 
 import (
 	"image"
+	"image/color"
 
 	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/hajimehoshi/ebiten/v2/text/v2"
+	"github.com/hajimehoshi/ebiten/v2/vector"
 )
 
 // <Ebiten>
+
+func Line(x1, y1, x2, y2 float32, color color.Color, screen *ebiten.Image, W float32) {
+	vector.StrokeLine(screen, x1, y1, x2, y2, W, color, false)
+}
+
+func drawParticles(screen *ebiten.Image) {
+	for i := 0; i < len(Particles); i++ {
+		p := Particles[i]
+		if p.Text != "" {
+			textOp := &text.DrawOptions{}
+			textOp.GeoM.Scale(float64(p.Scale), float64(p.Scale))
+			textOp.GeoM.Translate(float64(p.X), float64(p.Y))
+			text.Draw(screen, p.Text, face, textOp)
+		} else if p.Image != nil {
+			op := &ebiten.DrawImageOptions{}
+			op.GeoM.Scale(float64(p.Scale), float64(p.Scale))
+			op.GeoM.Translate(float64(p.X), float64(p.Y))
+			screen.DrawImage(p.Image, op)
+		}
+	}
+}
+
 func ButtonOptions() (op options) {
 	return options{
 		Xsize:       100,
